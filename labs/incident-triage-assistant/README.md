@@ -1,95 +1,95 @@
-# Incident Triage Assistant Lab
+# Lab de Triagem de Incidentes com Assistente de IA
 
-## Objective
+## Objetivo
 
-This lab shows how to design a lightweight AI assistant for first-response triage in infrastructure and security operations.
+Este lab mostra como projetar um assistente de IA leve para a triagem de primeiro atendimento em operações de infraestrutura e segurança.
 
-The goal is not to replace an analyst. The goal is to reduce manual effort in the first minutes of an incident by:
+O objetivo não é substituir um analista. O objetivo é reduzir o esforço manual nos primeiros minutos de um incidente por meio de:
 
-- organizing the initial context
-- identifying likely impact
-- suggesting the next technical checks
-- generating a clean handoff note for NOC or SOC
+- organizar o contexto inicial
+- identificar o impacto provável
+- sugerir os próximos passos técnicos de verificação
+- gerar uma nota de repasse limpa para NOC ou SOC
 
-## Problem this lab solves
+## Problema que este lab resolve
 
-Teams often lose time because alerts arrive with weak context. The analyst still needs to answer the same first questions:
+As equipes frequentemente perdem tempo porque os alertas chegam com pouco contexto. O analista ainda precisa responder às mesmas primeiras perguntas:
 
-- what changed
-- what service is affected
-- what systems are involved
-- what should be checked first
+- o que mudou
+- qual serviço foi afetado
+- quais sistemas estão envolvidos
+- o que deve ser verificado primeiro
 
-This lab proposes an AI-assisted workflow to standardize that first response.
+Este lab propõe um fluxo assistido por IA para padronizar essa primeira resposta.
 
-## Suggested architecture
+## Arquitetura sugerida
 
-1. Input sources
-   - monitoring alerts
-   - firewall or VPN events
-   - ticket text
-   - analyst notes
+1. Fontes de entrada
+   - alertas de monitoramento
+   - eventos de firewall ou VPN
+   - texto de tickets
+   - anotações do analista
 
-2. Agent responsibilities
-   - normalize the incident summary
-   - classify severity
-   - infer likely domains involved
-   - propose first technical checks
-   - produce a short escalation note
+2. Responsabilidades do agente
+   - normalizar o resumo do incidente
+   - classificar a severidade
+   - inferir os domínios técnicos mais prováveis
+   - propor as primeiras verificações técnicas
+   - produzir uma nota curta de escalonamento
 
-3. Output artifacts
-   - incident summary
-   - recommended checklist
-   - next actions
-   - escalation text
+3. Artefatos de saída
+   - resumo do incidente
+   - checklist recomendado
+   - próximas ações
+   - texto de escalonamento
 
-## Minimal prompt design
-
-```text
-You are an operations triage assistant for infrastructure and security teams.
-
-Given an alert, return:
-1. a short summary
-2. likely affected domain
-3. severity suggestion
-4. first 5 technical checks
-5. escalation note for the next analyst
-
-Be practical, concise, and avoid unsupported assumptions.
-```
-
-## Example use case
-
-### Input
+## Design mínimo de prompt
 
 ```text
-VPN users report intermittent connection failures after a firewall policy change.
-Monitoring shows packet loss on one edge link and multiple failed IKE negotiations.
+Você é um assistente de triagem operacional para equipes de infraestrutura e segurança.
+
+Dado um alerta, retorne:
+1. um resumo curto
+2. o domínio provavelmente afetado
+3. uma sugestão de severidade
+4. as 5 primeiras verificações técnicas
+5. uma nota de escalonamento para o próximo analista
+
+Seja prático, conciso e evite suposições sem evidência.
 ```
 
-### Expected output
+## Exemplo de caso de uso   
 
-- domain: firewall / VPN / connectivity
-- severity: medium to high depending on user impact
-- first checks:
-  - validate recent firewall changes
-  - inspect active tunnels
-  - review IKE negotiation errors
-  - validate route and policy match
-  - compare behavior across links
+### Entrada
 
-## Lab extensions
+```text
+Usuários de VPN relatam falhas intermitentes de conexão após uma alteração em política de firewall.
+O monitoramento mostra perda de pacotes em um link de borda e múltiplas falhas de negociação IKE.
+```
 
-- add structured output in JSON
-- integrate with ticketing systems
-- connect to sanitized log samples
-- compare different prompts for triage quality
-- score the AI answer against an analyst checklist
+### Saída esperada
 
-## Why this is useful in a portfolio
+   - domínio: firewall / VPN / conectividade
+   - severidade: média a alta, dependendo do impacto para os usuários
+   - primeiras verificações:
+      - validar alterações recentes no firewall
+      - inspecionar túneis ativos
+      - revisar erros de negociação IKE
+      - validar rota e correspondência de política
+      - comparar o comportamento entre os links
 
-This kind of lab shows practical thinking:
+## Extensões do lab
 
-- AI applied to a real operations workflow
-- operational clarity instead of generic demos
-- reusable pattern for NOC, SOC, support, and infra teams
+   - adicionar saída estruturada em JSON
+   - integrar com sistemas de tickets
+   - conectar a amostras de logs sanitizados
+   - comparar prompts diferentes para avaliar a qualidade da triagem
+   - pontuar a resposta da IA com base em um checklist de analista
+
+## Por que isso é útil em um portfólio
+
+Esse tipo de lab demonstra pensamento prático:
+
+   - IA aplicada a um fluxo operacional real
+   - clareza operacional em vez de demos genéricas
+   - padrão reutilizável para times de NOC, SOC, suporte e infraestrutura
