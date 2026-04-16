@@ -1,25 +1,42 @@
 # ai-agents-lab
 
-Projetos com agentes de IA para automação de tarefas técnicas, suporte operacional, organização de conhecimento e produtividade.
+Projetos com agentes de IA para automacao de tarefas tecnicas, suporte operacional, organizacao de conhecimento e produtividade.
 
 ## Objetivo
 
-Explorar o uso de agentes de IA para acelerar atividades de infraestrutura, segurança, documentação e automação técnica.
+Explorar o uso de agentes de IA para acelerar atividades de infraestrutura, seguranca, documentacao e automacao tecnica.
 
-## O que você vai encontrar aqui
+## O que voce vai encontrar aqui
 
-- protótipos de agentes
+- prototipos de agentes
 - fluxos assistidos por IA
-- experimentos de automação
+- experimentos de automacao
 - estudos de produtividade com agentes
+- tutoriais praticos para rodar IA localmente
 
-## Temas previstos
+## Temas atuais
 
-- agentes para suporte técnico
-- agentes para documentação
+- agentes para suporte tecnico
+- agentes para documentacao
 - agentes para troubleshooting
-- agentes para organização de tarefas
+- organizacao de tarefas com IA
+- modelos locais com interface web
 
-## Observação
+## Conteudos publicados
 
-Este repositório será focado em aplicações práticas e laboratoriais de IA no contexto de T.I. e operações técnicas.
+### Estrutura
+
+- [labs/](./labs/)
+- [tutorials/](./tutorials/)
+
+### Labs
+
+- [Incident Triage Assistant Lab](./labs/incident-triage-assistant/README.md)
+
+### Tutoriais
+
+- [Gemma 4 local com Open WebUI e Ollama](./tutorials/gemma4-local-open-webui.md)
+
+## Observacao
+
+Este repositorio e focado em aplicacoes praticas e laboratoriais de IA no contexto de T.I. e operacoes tecnicas.
